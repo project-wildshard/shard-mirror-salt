@@ -13,22 +13,22 @@ type Variant = ShardRows['species'][number]['variants'][number];
 type Temperament = NonNullable<ShardRows['species'][number]['temperament']>;
 type Xyz = readonly [number, number, number];
 
-const strike = (id: string, tag: string, row: Omit<Strike, 'id' | 'tags'>): Strike => ({ id, tags: [`creature.${tag}`], ...row } as Strike);
+const strike = (id: string, tag: string, row: Omit<Strike, 'id' | 'tags'>): Strike => ({ id, tags: [`creature.${tag}`], ...row });
 export const STRIKES = {
-  skaterNip: strike('mirror.skater.nip', 'saltSkater', { shape: { kind: 'point', radius: 1.4 }, windup: 0.5, active: 0.15, recover: 0.6, cooldown: 1, range: 1.8, damage: 6, weight: 1, speed: 0 } as Omit<Strike, 'id' | 'tags'>),
+  skaterNip: strike('mirror.skater.nip', 'saltSkater', { shape: { kind: 'point', radius: 1.4 }, windup: 0.5, active: 0.15, recover: 0.6, cooldown: 1, range: 1.8, damage: 6, weight: 1, speed: 0 }),
   // MSZ28: a crab's pinch; the King's crush (the big claw comes down) and its brine spray (a wide cone in front)
-  crabPinch: strike('pans.crab.pinch', 'brineCrab', { shape: { kind: 'point', radius: 1.3 }, windup: 0.45, active: 0.15, recover: 0.5, cooldown: 1.1, range: 1.6, damage: 5, weight: 1, speed: 0 } as Omit<Strike, 'id' | 'tags'>),
-  kingCrush: strike('pans.king.crush', 'brineKing', { shape: { kind: 'point', radius: 2 }, windup: 1, active: 0.2, recover: 0.6, cooldown: 0.5, range: 4, damage: 14, weight: 3, speed: 0 } as Omit<Strike, 'id' | 'tags'>),
+  crabPinch: strike('pans.crab.pinch', 'brineCrab', { shape: { kind: 'point', radius: 1.3 }, windup: 0.45, active: 0.15, recover: 0.5, cooldown: 1.1, range: 1.6, damage: 5, weight: 1, speed: 0 }),
+  kingCrush: strike('pans.king.crush', 'brineKing', { shape: { kind: 'point', radius: 2 }, windup: 1, active: 0.2, recover: 0.6, cooldown: 0.5, range: 4, damage: 14, weight: 3, speed: 0 }),
   // MSZ29: a dust hound's snapping bite
-  houndBite: strike('wrecks.hound.bite', 'dustHound', { shape: { kind: 'point', radius: 1.3 }, windup: 0.35, active: 0.12, recover: 0.45, cooldown: 1, range: 1.7, damage: 6, weight: 1, speed: 0 } as Omit<Strike, 'id' | 'tags'>),
+  houndBite: strike('wrecks.hound.bite', 'dustHound', { shape: { kind: 'point', radius: 1.3 }, windup: 0.35, active: 0.12, recover: 0.45, cooldown: 1, range: 1.7, damage: 6, weight: 1, speed: 0 }),
   // MSZ30: a glass wisp's dive, a vulture's stoop, the Salt Colossus's slam (MSZ36 grows its moves)
-  wispDive: strike('canyon.wisp.dive', 'glassWisp', { shape: { kind: 'sphere', radius: 1.6 }, windup: 1, active: 1, recover: 0.6, cooldown: 5, range: 12, damage: 7, weight: 1, speed: 0 } as Omit<Strike, 'id' | 'tags'>),
-  vultureStoop: strike('rim.vulture.stoop', 'mesaVulture', { shape: { kind: 'sphere', radius: 1.6 }, windup: 1, active: 1, recover: 0.8, cooldown: 7, range: 14, damage: 6, weight: 1, speed: 0 } as Omit<Strike, 'id' | 'tags'>),
-  colossusSlam: strike('canyon.colossus.slam', 'saltColossus', { shape: { kind: 'point', radius: 3 }, windup: 1.3, active: 0.25, recover: 0.8, cooldown: 0.5, range: 6, damage: 18, weight: 3, speed: 0 } as Omit<Strike, 'id' | 'tags'>),
+  wispDive: strike('canyon.wisp.dive', 'glassWisp', { shape: { kind: 'sphere', radius: 1.6 }, windup: 1, active: 1, recover: 0.6, cooldown: 5, range: 12, damage: 7, weight: 1, speed: 0 }),
+  vultureStoop: strike('rim.vulture.stoop', 'mesaVulture', { shape: { kind: 'sphere', radius: 1.6 }, windup: 1, active: 1, recover: 0.8, cooldown: 7, range: 14, damage: 6, weight: 1, speed: 0 }),
+  colossusSlam: strike('canyon.colossus.slam', 'saltColossus', { shape: { kind: 'point', radius: 3 }, windup: 1.3, active: 0.25, recover: 0.8, cooldown: 0.5, range: 6, damage: 18, weight: 3, speed: 0 }),
   // MSZ36: the Colossus's sweep (both fists round in front of it) and its brine spray (a burst all round it)
-  colossusSweep: strike('canyon.colossus.sweep', 'saltColossus', { shape: { kind: 'arc', radius: 6.5, halfAngle: 1.4 }, windup: 1.1, active: 0.3, recover: 0.8, cooldown: 0.5, range: 6.5, damage: 14, weight: 3, speed: 0 } as Omit<Strike, 'id' | 'tags'>),
-  colossusSpray: strike('canyon.colossus.spray', 'saltColossus', { shape: { kind: 'arc', radius: 9, halfAngle: Math.PI }, windup: 1.2, active: 0.35, recover: 0.9, cooldown: 0.5, range: 9, damage: 10, weight: 2, speed: 0 } as Omit<Strike, 'id' | 'tags'>),
-  kingSpray: strike('pans.king.spray', 'brineKing', { shape: { kind: 'arc', radius: 5, halfAngle: 0.9 }, windup: 1, active: 0.3, recover: 0.8, cooldown: 2, range: 6, damage: 9, weight: 1, speed: 0 } as Omit<Strike, 'id' | 'tags'>),
+  colossusSweep: strike('canyon.colossus.sweep', 'saltColossus', { shape: { kind: 'arc', radius: 6.5, halfAngle: 1.4 }, windup: 1.1, active: 0.3, recover: 0.8, cooldown: 0.5, range: 6.5, damage: 14, weight: 3, speed: 0 }),
+  colossusSpray: strike('canyon.colossus.spray', 'saltColossus', { shape: { kind: 'arc', radius: 9, halfAngle: Math.PI }, windup: 1.2, active: 0.35, recover: 0.9, cooldown: 0.5, range: 9, damage: 10, weight: 2, speed: 0 }),
+  kingSpray: strike('pans.king.spray', 'brineKing', { shape: { kind: 'arc', radius: 5, halfAngle: 0.9 }, windup: 1, active: 0.3, recover: 0.8, cooldown: 2, range: 6, damage: 9, weight: 1, speed: 0 }),
 } as const;
 
 /** The brains: a skater skims at whoever comes near its stretch of the Mirror and gives up past its leash. */
@@ -52,7 +52,7 @@ export const BRAINS = [
 
 const temper = (brain: string, leash: number): Temperament => ({ brain, reaction: 'aggressive', leash, assist: 0, home: { speed: 2.5, stop: 1.5 } });
 const variant = (id: string, label: string, hp: number, extra: Partial<Variant> = {}): Variant =>
-  ({ id, label, rarity: 'common', weight: 1, scale: [1, 1], hp, mods: { speed: 1.3, chargeDist: 1, damageTaken: 1, chargeDamage: 6, relentless: false }, ...extra } as Variant);
+  ({ id, label, rarity: 'common', weight: 1, scale: [1, 1], hp, mods: { speed: 1.3, chargeDist: 1, damageTaken: 1, chargeDamage: 6, relentless: false }, ...extra });
 const paint = (color: string, emissive?: string): THREE.MeshStandardMaterial =>
   new THREE.MeshStandardMaterial({ color, roughness: 0.55, ...(emissive === undefined ? {} : { emissive, emissiveIntensity: 0.6 }) });
 const bone = (name: string, parent: THREE.Object3D, x: number, y: number, z: number): THREE.Group => {
@@ -289,7 +289,7 @@ export function brineCrabs(world: ShardWorld): void {
   world.creature('pans.king', king.body, {
     species: { kind: 'brineKing', label: 'The Brine King', aggressive: true, lockable: true,
       dims: { bodyY: 0.83, bodyHalfLen: 1.05, bodyRadius: 1.4, headRadius: 0.4, legLen: 0.83, feet: [], halfWidth: 1.9 },
-      variants: [variant('king', 'The Brine King', 300, { rarity: 'rare', weight: 0 })], temperament: BRAINLESS, senses: { notice: 10 } } as never,
+      variants: [variant('king', 'The Brine King', 300, { rarity: 'rare', weight: 0 })], temperament: BRAINLESS, senses: { notice: 10 } },
     strikes: [STRIKES.kingCrush, STRIKES.kingSpray], size: 'medium', clips: king.clips, loops: LOOPS, material: PBR, attackSpan: 1.4,
   });
 }
@@ -327,7 +327,7 @@ export function canyonCreatures(world: ShardWorld): void {
   world.creature('canyon.colossus', colossus.body, {
     species: { kind: 'saltColossus', label: 'The Salt Colossus', aggressive: true, lockable: true,
       dims: { bodyY: 2.6, bodyHalfLen: 1.4, bodyRadius: 2.0, headRadius: 0.5, legLen: 2.6, feet: [], halfWidth: 2.8 },
-      variants: [variant('colossus', 'The Salt Colossus', 1600, { rarity: 'rare', weight: 0 })], temperament: BRAINLESS, senses: { notice: 12 } } as never,
+      variants: [variant('colossus', 'The Salt Colossus', 1600, { rarity: 'rare', weight: 0 })], temperament: BRAINLESS, senses: { notice: 12 } },
     strikes: [STRIKES.colossusSlam, STRIKES.colossusSweep, STRIKES.colossusSpray], size: 'medium', clips: colossus.clips, loops: LOOPS, material: PBR, attackSpan: 1.6,
   });
 }

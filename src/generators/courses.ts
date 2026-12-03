@@ -91,7 +91,7 @@ export function courseRows(): { flags: string[]; triggers: CourseTrigger[]; race
     const go = courseFlag(c, 'go'), end = courseFlag(c, 'end'), cps = c.checkpoints.map((_, i) => courseFlag(c, i));
     flags.push(go, end, ...cps);
     triggers.push({ id: go, kind: 'region', flag: go, ...at(c.start), radius: c.radius });
-    c.checkpoints.forEach((p, i) => triggers.push({ id: courseFlag(c, i), kind: 'region', flag: courseFlag(c, i), ...at(p), radius: c.radius, when: { all: [i === 0 ? go : courseFlag(c, i - 1)] } }));
+    c.checkpoints.forEach((p, i) => { triggers.push({ id: courseFlag(c, i), kind: 'region', flag: courseFlag(c, i), ...at(p), radius: c.radius, when: { all: [i === 0 ? go : courseFlag(c, i - 1)] } }); });
     triggers.push({ id: end, kind: 'region', flag: end, ...at(c.stop), radius: c.radius, when: { all: [cps.at(-1) ?? go] } });
     races.push({ id: c.id, start: go, stop: end, fact: c.id, cap: c.cap, laps: c.laps, checkpoints: cps, ride: 'vehicle' });
   }

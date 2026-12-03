@@ -92,8 +92,8 @@ const rimProfile: Float64Array = (() => {
   const behind = new Float64Array(RIM_SAMPLES).fill(far), ahead = new Float64Array(RIM_SAMPLES).fill(far);
   for (let k = 0; k < 2 * RIM_SAMPLES; k++) {
     const i = k % RIM_SAMPLES, j = (2 * RIM_SAMPLES - 1 - k) % RIM_SAMPLES;
-    behind[i] = low[i] === true ? 0 : Math.min(far, (behind[(i + RIM_SAMPLES - 1) % RIM_SAMPLES] ?? far) + step);
-    ahead[j] = low[j] === true ? 0 : Math.min(far, (ahead[(j + 1) % RIM_SAMPLES] ?? far) + step);
+    behind[i] = low[i] ? 0 : Math.min(far, (behind[(i + RIM_SAMPLES - 1) % RIM_SAMPLES] ?? far) + step);
+    ahead[j] = low[j] ? 0 : Math.min(far, (ahead[(j + 1) % RIM_SAMPLES] ?? far) + step);
   }
   return behind.map((b, i) => {
     const a = ahead[i] ?? far;
