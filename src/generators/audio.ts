@@ -18,7 +18,7 @@ type ZoneProfile = NonNullable<Audio['zones']>;
 
 /** The low open-wind bed comes through the same scene sound path as Mossgate's. */
 export function buildSaltAudio(world: ShardWorld): void {
-  world.music({ day: DAY, boss: BOSS });
+  world.music({ day: DAY, boss: BOSS, own: true });
   world.ambience({ winds: [{ frequency: 132, q: 0.6, pan: 0.2, rate: 0.09, gain: 0.025 }] });
 }
 
