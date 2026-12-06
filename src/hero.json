@@ -1,5 +1,5 @@
 {
-  "content": "4d0f09091f9b838a7664d19f84cd82cd1b673f8c352d0bd17da1e0337ee24729",
+  "content": "210d4b1c798ab5166a934a63386825b9d4802f7224c3dd4bb9ae1dfd509d57c2",
   "captured": "2026-12-06T17:14:03.715Z",
   "base": "http://127.0.0.1:57661",
   "card": {
@@ -7,5 +7,5 @@
     "card/portrait.jpg": "11dd2f7c6e2155416f6b4df63adb2691e7e924708b1d972d9c626ab0bd7b6f2e",
     "card/landscape.jpg": "510d99aa75683a16f2f10807e5901ee7a1c491a7d94af4741fe6e44144399e15"
   },
-  "look": "565e0c5d2165c11a57066897e9865e67fde63cd6b94c94ed444ba017cfb1e341"
+  "look": "5f94c16e3f69c4f021d2f64d1effc233b80adec93ab707131eef9f96f0a603d1"
 }

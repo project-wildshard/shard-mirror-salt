@@ -102,7 +102,7 @@ function panGrid(part: THREE.Group, M: Materials): void {
     }
     const plane = new THREE.PlaneGeometry(p.w, p.d).rotateX(-Math.PI / 2).translate(p.x, y + 0.2, p.z);
     const c = BRINE[p.stage].clone().offsetHSL(((i * 37) % 7 - 3) * 0.006, 0, ((i * 13) % 5 - 2) * 0.015);
-    const n = plane.attributes['position']?.count ?? 0;
+    const n = plane.getAttribute('position').count;
     plane.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: n }, () => [c.r, c.g, c.b]).flat(), 3));
     brine.push(plane);
     if (p.stage === 3) {

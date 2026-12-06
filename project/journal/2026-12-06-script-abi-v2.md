@@ -12,3 +12,14 @@ the Brine King and the Salt Colossus, from abi 1.0 to 2.0.
 - Engine's script parity test (H23) is green on this build, installed
   locally as the mirror-salt pin. Nothing is uploaded: the change ships
   at the H13 cutover.
+
+## Later: the scene state script on ABI v2
+
+- sdk 0.9.18 compiles the scene's generated state script (sharddev
+  `e8ff8070`) on the numeric frame and declares it in `sim/modules` as
+  `scene.state`; it was the shard's last ABI 0 module (`sim/sim`).
+- The sdk's lint now asks for dot notation where TypeScript forbids it
+  (an index signature), so `pans.ts` reads the plane's vertex count
+  through `getAttribute('position')`.
+- Proof: engine script-parity (H23) and script-abi-census on a local
+  pin; mirror-salt's census is empty. The node tests pass.
