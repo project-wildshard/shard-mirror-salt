@@ -49,7 +49,7 @@ export const COLOSSUS_ADDS = ['colossus-wisp-1', 'colossus-wisp-2', 'colossus-wi
 
 /** The fight's decision script (`behaviour/colossus.as`): told blows, the open core, the gate, the chase. */
 export const COLOSSUS_DECISION = {
-  id: 'mirror.colossus.decision', abi: '1.0', side: 'sim', module: `blobs/wasm/${'0'.repeat(64)}.wasm`, source: 'behaviour/colossus.as',
+  id: 'mirror.colossus.decision', abi: '2.0', side: 'sim', module: `blobs/wasm/${'0'.repeat(64)}.wasm`, source: 'behaviour/colossus.as',
   binding: { encounter: COLOSSUS_ENCOUNTER }, pages: 1, onFail: 'reset', on: ['start', 'timer', 'threshold', 'death', 'stop', 'move.done'], tick: null,
   reads: ['nearestPlayer', 'hpShare', 'x'], commands: ['strike', 'stop', 'timer', 'field', 'encounter', 'move'], actors: { boss: COLOSSUS },
   moves: { leap1: 'mirror.colossus.leap1', leap2: 'mirror.colossus.leap2', leap3: 'mirror.colossus.leap3', home: 'mirror.colossus.home', stand: 'mirror.colossus.stand' },

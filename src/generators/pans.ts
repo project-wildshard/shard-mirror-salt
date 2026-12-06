@@ -48,7 +48,7 @@ export const PANS_TALKS = [
 /** The King's decision script: each beat the froth rises, a blow lands (the crush, then the spray, by turns), and the froth
  *  falls (`behaviour/brineking.as`). */
 export const KING_DECISION = {
-  id: 'mirror.brineking.decision', abi: '1.0', side: 'sim', module: `blobs/wasm/${'0'.repeat(64)}.wasm`, source: 'behaviour/brineking.as',
+  id: 'mirror.brineking.decision', abi: '2.0', side: 'sim', module: `blobs/wasm/${'0'.repeat(64)}.wasm`, source: 'behaviour/brineking.as',
   binding: { encounter: KING_ENCOUNTER }, pages: 1, onFail: 'reset', on: ['start', 'timer', 'death', 'stop'], tick: null,
   reads: ['nearestPlayer'], commands: ['strike', 'stop', 'timer', 'field'], actors: { boss: KING }, moves: {},
   strikes: { crush: STRIKES.kingCrush.id, spray: STRIKES.kingSpray.id }, cues: {},
@@ -102,7 +102,7 @@ function panGrid(part: THREE.Group, M: Materials): void {
     }
     const plane = new THREE.PlaneGeometry(p.w, p.d).rotateX(-Math.PI / 2).translate(p.x, y + 0.2, p.z);
     const c = BRINE[p.stage].clone().offsetHSL(((i * 37) % 7 - 3) * 0.006, 0, ((i * 13) % 5 - 2) * 0.015);
-    const n = plane.attributes.position?.count ?? 0;
+    const n = plane.attributes['position']?.count ?? 0;
     plane.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: n }, () => [c.r, c.g, c.b]).flat(), 3));
     brine.push(plane);
     if (p.stage === 3) {
