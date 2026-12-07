@@ -23,3 +23,11 @@ the Brine King and the Salt Colossus, from abi 1.0 to 2.0.
   through `getAttribute('position')`.
 - Proof: engine script-parity (H23) and script-abi-census on a local
   pin; mirror-salt's census is empty. The node tests pass.
+
+- sdk 0.9.19 (tag fd011816; format 0.87.1, engine 0.1.124), lane
+  opus-wasm-shards, from core's pushed c63cc2b. `wildshard upgrade`
+  passes check, and pnpm test passes (46 shard tests, 374 kit tests).
+  The census over `out/mirror-salt` finds nothing. On a local engine
+  candidate pin (never committed), the census drops the ABI 0 module
+  c297e4aa9df2 and the brineking and colossus decisions. The hero is
+  unchanged.
