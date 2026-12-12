@@ -1,9 +1,9 @@
 {
   "mirror-salt": {
-    "version": "0.0.15",
-    "revision": 15,
-    "hash": "a97573a8898d67cb385f382a80c195595ec016e30fe737d1cd7e8ddfabb7ea4c",
-    "channel": "staging",
-    "commit": "1344a36cc766fd461778896db04ba64533711e6c"
+    "version": "0.0.16",
+    "revision": 16,
+    "hash": "f9867f3395375697ce68b962d0452ac6d31eb391aca1df1aeeb6ba745da746b8",
+    "channel": "prod",
+    "commit": "b1c3eb9523bd1e7f3c459a7408f22799468efbc5"
   }
 }
