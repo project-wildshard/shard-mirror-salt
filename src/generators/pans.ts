@@ -17,6 +17,8 @@ import { brineCrabs, camp, spot, STRIKES } from './creatures.ts';
 import { placeTriggers } from './mirror.ts';
 import type { Materials } from './world';
 import { CAMPS } from './camps';
+import { haPort } from './haPorts.ts';
+import { respawnPost } from './respawnPosts.ts';
 
 export const KING = 'brine-king';
 export const PANS_FLAGS = { brinewifeMet: 'mirror.brinewife.met' } as const;
@@ -66,7 +68,8 @@ export const PANS_DECISIONS: DecisionScripts = [KING_DECISION];
 export function pansRows(shard: Shardfile): Shardfile {
   const k = PANS.KING;
   const encounter = { id: KING_ENCOUNTER, entity: KING, kind: 'elite', panel: null, name: 'The Brine King', title: 'The Brine King', retry: 'Try the Brine King again',
-    arena: { at: [k.x, 0, k.z], radius: k.r }, intro: 0, introShort: 0, respawn: { at: [SPAWN.x, 0, SPAWN.z], yaw: SPAWN.yaw },
+    // HOST-AUDIT HA29 (switch `respawn`): the retry stands on the fight's `world/waypoints` respawn post (`respawnPosts.ts`)
+    arena: { at: [k.x, 0, k.z], radius: k.r }, intro: 0, introShort: 0, ...haPort('respawn') ? {} : { respawn: { at: [SPAWN.x, 0, SPAWN.z], yaw: SPAWN.yaw } },
     phases: [{ at: 1, name: 'First phase', caption: 'First phase', speed: 1.2, stopDistance: 0, turnRate: 3 }] };
   const field = { id: KING_FIELDS.froth.id, name: KING_FIELDS.froth.name, type: 'bool' as const, privacy: 'public' as const, default: false };
   const panel = { panel: KING_PANELS.froth, scope: 'shared' as const, fieldId: KING_FIELDS.froth.id, equals: 1, visibleWhenMatched: true, colliders: [], activeWhenMatched: true };
@@ -309,6 +312,7 @@ function kingFroth(world: ShardWorld): void {
 
 /** The Brine Pans: their parts, the Brinewife's figure (the panel her talk names), the crabs and the King, the places. */
 export function buildPans(world: ShardWorld, M: Materials): { crabs: string[]; places: string[] } {
+  respawnPost(world, KING_ENCOUNTER);
   const figure = world.part('brinewife-figure', () => undefined, { panel: 'salt.brinewife' });
   world.part('brine-pans', (part) => { panGrid(part, M); kingsPan(part, M); });
   world.part('wind-pump', (part) => { windPump(part, M); });

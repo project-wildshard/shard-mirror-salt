@@ -19,6 +19,8 @@ import { ROADS, SPAWN } from './layout.ts';
 import { ARENA, ARENA_FIELDS, COLOSSUS_FIELDS, COLOSSUS_STANDS, PLACES_AT } from './hollow.ts';
 import { canyonCreatures, spot, STRIKES } from './creatures.ts';
 import { placeTriggers } from './mirror.ts';
+import { haPort } from './haPorts.ts';
+import { respawnPost } from './respawnPosts.ts';
 import { stream, type Materials } from './world';
 import { CAMPS } from './camps';
 
@@ -75,7 +77,8 @@ const corePanel = (stand: (typeof STANDS)[number]): string => `mirror.colossus-c
 export function canyonRows(shard: Shardfile): Shardfile {
   const encounter = { id: COLOSSUS_ENCOUNTER, entity: COLOSSUS, kind: 'boss', panel: COLOSSUS_PANEL, name: 'The Salt Colossus', title: 'What woke in the canyon',
     retry: 'Try the Salt Colossus again', arena: { at: [ARENA.x, 0, ARENA.z], radius: ARENA.fight + 20 }, intro: 1, introShort: 0.2,
-    respawn: { at: [SPAWN.x, 0, SPAWN.z], yaw: SPAWN.yaw }, start: 'resident',
+    // HOST-AUDIT HA29 (switch `respawn`): the retry stands on the fight's `world/waypoints` respawn post (`respawnPosts.ts`)
+    ...haPort('respawn') ? {} : { respawn: { at: [SPAWN.x, 0, SPAWN.z], yaw: SPAWN.yaw } }, start: 'resident',
     // MSZ36: the fight follows the body (a resident boss: it starts at the first blow), so the chase to the gorge stays one
     // fight; its reach is the hollow and a road's width of chasing behind it
     phases: [
@@ -232,6 +235,7 @@ function colossusTells(world: ShardWorld): void {
 /** The Mesa Rim and the Glass Canyon: the lookout, the spires, the arena and its gate, the Colossus, the wisps and the
  *  vultures; and the region triggers of every place this file owns (the yard, the arch line, the canyon, the rim). */
 export function buildCanyon(world: ShardWorld, M: Materials): { places: string[] } {
+  respawnPost(world, COLOSSUS_ENCOUNTER);
   world.part('sun-lookout', (part) => { lookout(part, M); });
   world.part('glass-gorge', (part) => { glassSpires(part); });
   world.part('colossus-arena', (part) => { arenaRing(part, M); });
