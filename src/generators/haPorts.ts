@@ -4,10 +4,11 @@
 // reader.
 export type HaPort = 'respawn';
 
-const ON: ReadonlySet<HaPort> = new Set<HaPort>();
+const ON: ReadonlySet<HaPort> = new Set<HaPort>(['respawn']);
 
 /** Whether a HOST-AUDIT port is switched on for this build. */
 export function haPort(port: HaPort): boolean {
   if (ON.has(port)) return true;
-  return (process.env['WS_HA_PORTS'] ?? '').split(',').map(name => name.trim()).includes(port);
+  const { WS_HA_PORTS: named = '' } = process.env;
+  return named.split(',').map(name => name.trim()).includes(port);
 }
